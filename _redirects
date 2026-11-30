@@ -8,6 +8,14 @@
 # That opens the plan choice page (/join/), so it keeps working even if a
 # Stripe link changes.
 
+# classifieds.tommystories.com: a short address for Reader Classifieds. It
+# forwards to the classifieds on the main site (classifieds.tommystories.com/post
+# -> tommystories.com/classifieds/post), so there's one site and one sign-in.
+# Works once the domain alias is added in Netlify and a CNAME record points
+# "classifieds" at soft-heliotrope-df136c.netlify.app (README, "Reader Classifieds").
+https://classifieds.tommystories.com/*  https://tommystories.com/classifieds/:splat  301!
+http://classifieds.tommystories.com/*   https://tommystories.com/classifieds/:splat  301!
+
 /subscribe      /join/                                                   301
 /join/monthly   https://buy.stripe.com/00w14n5Ez149bEAef99MY05           302
 /join/yearly    https://buy.stripe.com/5kQaEXc2XcMRbEA2wr9MY06           302

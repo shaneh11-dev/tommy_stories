@@ -214,6 +214,8 @@ Cars for sale by subscribers, at `/classifieds/`. **You must be a subscriber to 
 - `CLASSIFIEDS_ALLOW` (optional): extra subscriber emails separated by commas.
 - `SMTP_USER` and `SMTP_PASS`: already set for the other emails. Without them ads are still saved, and the review link is written to the function log instead.
 
+**classifieds.tommystories.com** forwards to `/classifieds/` (rules at the top of `_redirects`). To switch it on: Netlify > Domain management > Add a domain alias `classifieds.tommystories.com`; at the DNS host for tommystories.com, add a CNAME record, name `classifieds`, value `soft-heliotrope-df136c.netlify.app`; Netlify then adds the HTTPS certificate on its own.
+
 The Terms page's "Reader Classifieds" section (`/terms/#classifieds`) has the rules sellers agree to, and the Privacy page covers what's collected.
 
 ## Story emails

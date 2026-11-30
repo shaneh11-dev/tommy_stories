@@ -196,6 +196,26 @@ and how to subscribe or give it as a gift.
 
 `assets/email/signature-logo.png` (440 x 136, shown at 220 x 68) is the logo in the Zoho Mail email signatures. Email signatures load it from https://tommystories.com/assets/email/signature-logo.png, so keep that file at that address: moving or renaming it breaks the logo in every email already sent.
 
+## Reader Classifieds
+
+Cars for sale by subscribers, at `/classifieds/`. **You must be a subscriber to post a car for sale or view vehicle details.** Anyone can see the list (first photo, the car, city and state, the start of its story); the price, details, full story and the seller's contact are for subscribers.
+
+**How it works**
+1. "Post my car" or any car's page sends a visitor to `/classifieds/access/`, which asks for the email they subscribed with.
+2. The site asks Stripe whether that email has an active (or trialing, or past-due) subscription. If yes, the browser is remembered for 30 days and goes on to the form or the car. If not, it goes to `/join/?classifieds=not-found`, where a note explains and the plans follow. People who pay by check or got a gift subscription aren't in Stripe as subscribers: add their emails to `CLASSIFIEDS_ALLOW`.
+3. The form (car, price, where it is, its story, up to 4 photos, how buyers reach the seller) is saved as *pending*. support@ gets an email with all of it and a **Review this ad** button; the seller gets a "we got your ad" email.
+4. The review page shows the ad as it will look, with **Approve and post it** and **Reject**. Approving puts it on the site for 60 days and emails the seller a link. The same review link later offers **Take it down** (sold, or a problem). Sellers just reply to their emails to ask.
+5. Every morning a tidy-up deletes ads and photos 30 days after they end or are rejected or taken down (the Privacy page promises within 90).
+
+**Where things live.** Not in this repository, which is public. Ads and photos are in the Netlify Blobs store `classifieds`; the key that signs the cookie and review links is made on first use in `classifieds-config`; daily counts of email checks (30 per connection per day) are in `classifieds-limits`. Code: `netlify/lib/classifieds.mjs` (everything), `netlify/functions/classifieds-pages.mjs` (the pages and photos), `classifieds-api.mjs` (email check, sign out, posting, review) and `classifieds-cleanup.mjs` (daily). `assets/classifieds.js` shrinks photos before they're sent (an ad must stay under about 6 MB) and shows the not-found note on `/join/`. The pages use the site's header and footer from `netlify/lib/site-shell.mjs`, which `tools/site_shell.py` copies from `index.html` (and `tools/build_stories.py` runs it with every story batch).
+
+**Settings in Netlify** (Site configuration > Environment variables; redeploy after adding):
+- `STRIPE_SECRET_KEY`: a **restricted** key, not the main secret key. In Stripe: Developers > API keys > Create restricted key, name it "Tommy Stories classifieds", set **Customers: Read** and **Subscriptions: Read**, leave everything else as None, and copy the `rk_live_...` value. Until it's set, only emails on `CLASSIFIEDS_ALLOW` get in; everyone else sees "We couldn't check your subscription just now."
+- `CLASSIFIEDS_ALLOW` (optional): extra subscriber emails separated by commas.
+- `SMTP_USER` and `SMTP_PASS`: already set for the other emails. Without them ads are still saved, and the review link is written to the function log instead.
+
+The Terms page's "Reader Classifieds" section (`/terms/#classifieds`) has the rules sellers agree to, and the Privacy page covers what's collected.
+
 ## Story emails
 
 Under every story page (built by `tools/build_stories.py`) is a "Want the next one?" box: one email field and a Send me stories button, promising a free true story by email each week. It's a Netlify Form named **story-emails** with two fields, `email` and `story` (the page's link name, so you know which story brought each person in). `assets/signup.js` sends it in the background and thanks the reader in place; without JavaScript it lands on `/emails/thanks/` (unlisted, kept out of search engines). Netlify's spam filter and a hidden honeypot field (`company`) keep bots out. No confirmation email is sent from our side.

@@ -8,8 +8,9 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# One small function: it emails a confirmation to people who send a story
-# or a letter (netlify/functions/submission-created.mjs).
+# Small functions: confirmation emails and friend invitations
+# (submission-created, friend-*), and Reader Classifieds (classifieds-*,
+# see README, "Reader Classifieds").
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"

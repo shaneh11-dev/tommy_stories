@@ -42,7 +42,7 @@ GA_ID = "G-FNPRVNVL46"
 CSS_VERSION_RE = re.compile(r"/assets/styles\.css\?v=[0-9a-z]+")
 
 # Paths the short links must never shadow (pages and links that already exist).
-RESERVED = {"join", "gift", "friend", "share", "write", "about", "questions", "terms", "emails",
+RESERVED = {"join", "gift", "friend", "share", "write", "about", "questions", "terms", "emails", "classifieds", "api",
             "privacy", "welcome", "order-form", "manage", "subscribe", "assets", "stories"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MARKER = "~~~"  # in a story file: where the Facebook half ends
@@ -305,6 +305,7 @@ def render(story: dict, parts: dict, photo_size: tuple[int, int] | None) -> str:
             <li>A Note from Tommy, Do You Remember?, Name That Car and a puzzle page</li>
             <li>A little surprise from Tommy in every envelope</li>
             <li>No outside advertisements, ever</li>
+            <li><strong>Access to Reader Classifieds:</strong> buy and sell cars with fellow readers</li>
           </ul>
           <p class="price-line">$14.99 a month or $169.99 a year, shipping included.</p>
           <div class="actions">
@@ -413,6 +414,10 @@ def main(argv: list[str]) -> int:
         (out_dir / "index.html").write_text(render(s, parts, size), encoding="utf-8")
         built.append(s)
     write_redirects(stories)
+    # Keep the Reader Classifieds pages' header and footer in step with the site.
+    import site_shell
+    if site_shell.write():
+        print("netlify/lib/site-shell.mjs updated")
     for s in built:
         print(f"{s['slug']}: {SITE}/s/{s['slug']}  (page: /stories/{s['slug']}/)")
     return 0

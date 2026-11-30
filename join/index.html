@@ -28,7 +28,7 @@
   <link rel="preload" href="/assets/fonts/bodoni-moda-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/yellowtail-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261129">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -44,6 +44,7 @@
           <li><a href="/join/" aria-current="page">Subscribe</a></li>
           <li><a href="/gift/">Give a gift</a></li>
           <li><a href="/share/">Share your story</a></li>
+          <li><a href="/classifieds/">Classifieds</a></li>
           <li><a href="/about/">Who's Tommy Stories</a></li>
           <li><a href="/questions/">Questions</a></li>
           <li class="nav-letter-item"><a class="nav-letter" href="/write/"><svg class="nav-letter-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Write to Tommy</span></a></li>
@@ -133,7 +134,7 @@
             </g>
           </svg>
           <h1>Start your Tommy Stories subscription</h1>
-          <p class="lead">Four true car stories in your mailbox every month, in large, easy-to-read print. Choose the plan that suits you.</p>
+          <p class="lead">Four true car stories in your mailbox every month, in large, easy-to-read print, <strong>plus access to Reader Classifieds</strong>, where subscribers buy and sell cars with fellow readers. Choose the plan that suits you.</p>
         </div>
         <div class="issue-strip">
           <div class="issue-strip-intro">
@@ -155,12 +156,16 @@
 
     <section class="section" data-cta-location="plans">
       <div class="wrap">
+        <div class="notice classifieds-notice" role="status" data-classifieds-not-found hidden>
+          <p><strong>We couldn't find a subscription for that email.</strong> Reader Classifieds are for subscribers: choose a plan below, then come back to post your car or see vehicle details. Already subscribed? Try the email you used at checkout, or write to <a href="mailto:support@tommystories.com">support@tommystories.com</a>.</p>
+        </div>
         <div class="plans">
           <div class="plan">
             <h3>Monthly</h3>
             <p class="price">$14.99 <small>a month</small></p>
             <ul class="check-list">
               <li>A new issue in your mailbox every month</li>
+              <li><strong>Reader Classifieds access:</strong> post your car for sale and see every car's price and details</li>
               <li>Billed on the same day each month</li>
               <li>Cancel anytime</li>
             </ul>
@@ -171,6 +176,7 @@
             <p class="price">$169.99 <small>a year</small></p>
             <ul class="check-list">
               <li>A new issue in your mailbox every month</li>
+              <li><strong>Reader Classifieds access:</strong> post your car for sale and see every car's price and details</li>
               <li>Billed once a year, on the date you signed up</li>
               <li>Cancel anytime</li>
             </ul>
@@ -193,6 +199,10 @@
         <div class="for-someone">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           <p><strong>Subscribing for someone else?</strong> Choose Monthly or Yearly, then enter their name and address for shipping at checkout. Every issue goes to them, the bill comes to you, and it keeps coming until you cancel.</p>
+        </div>
+        <div class="for-someone classifieds-perk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5v-3l2.2-4.6A2 2 0 0 1 7 6.8h8.6a2 2 0 0 1 1.6.8l3.1 4H21a1 1 0 0 1 1 1v2.9a1 1 0 0 1-1 1h-1.2M7.2 16.5h8.6M3 15.5a1 1 0 0 0 1 1h.2M6 11.6h14.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.7" cy="16.8" r="1.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="16.8" r="1.9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <p><strong>Only subscribers can buy and sell in Reader Classifieds.</strong> Post your car for sale, with photos and its story, and see the price and details of every car fellow readers are selling. <a href="/classifieds/">See Reader Classifieds</a></p>
         </div>
         <ul class="check-list check-list--row plans-assurance">
           <li>Secure checkout with Stripe</li>
@@ -257,5 +267,6 @@
   <script src="/assets/reviews.js?v=20261028" defer></script>
   <script src="/assets/menu.js?v=20261120" defer></script>
   <script src="/assets/cta-track.js?v=20261126" defer></script>
+  <script src="/assets/classifieds.js?v=20261129" defer></script>
 </body>
 </html>

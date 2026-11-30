@@ -4,3 +4,6 @@ Disallow: /welcome/
 Disallow: /gift/thanks/
 Disallow: /share/thanks/
 Disallow: /friend/invitation/
+Disallow: /api/
+Disallow: /classifieds/access/
+Disallow: /classifieds/post/

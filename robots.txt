@@ -4,3 +4,4 @@ Disallow: /welcome/
 Disallow: /gift/thanks/
 Disallow: /share/thanks/
 Disallow: /friend/invitation/
+Disallow: /social/

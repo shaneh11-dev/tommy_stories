@@ -8,8 +8,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# One small function: it emails a confirmation to people who send a story
-# or a letter (netlify/functions/submission-created.mjs).
+# Functions: confirmation emails for the forms (submission-created.mjs),
+# friend reminders, and the hourly Facebook posts (facebook-poster.mjs).
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
@@ -29,3 +29,10 @@
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The Facebook post queue is read by the posting function; keep it out of
+# search results.
+[[headers]]
+  for = "/social/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

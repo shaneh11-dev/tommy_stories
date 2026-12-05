@@ -2,7 +2,7 @@
 """Builds a day's Facebook posts for the Tommy Stories Page.
 
 A day's plan is social/plan/YYYY-MM-DD.txt: ten story slugs, one per line,
-in posting order (8 a.m. to 5 p.m. Eastern, one an hour). Blank lines and
+in posting order (8 a.m. to 5 p.m. Eastern, one an hour, Sunday to Friday). Blank lines and
 lines starting with # are ignored.
 
 Each story needs, in stories/_src/<slug>.txt:
@@ -106,8 +106,8 @@ def build_day(day: dt.date) -> dict:
     plan = PLAN / f"{day.isoformat()}.txt"
     if not plan.is_file():
         raise QueueError(f"no plan for {day}: add {plan.relative_to(ROOT)}")
-    if day.weekday() > 4:
-        raise QueueError(f"{day} is a weekend; posts run Monday to Friday")
+    if day.weekday() == 5:
+        raise QueueError(f"{day} is a Saturday; posts run Sunday to Friday")
     slugs = [l.strip() for l in plan.read_text(encoding="utf-8").split("\n")
              if l.strip() and not l.strip().startswith("#")]
     if len(slugs) != POSTS_PER_DAY:

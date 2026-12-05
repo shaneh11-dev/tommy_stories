@@ -1,5 +1,5 @@
 /* Posts one queued story to the Tommy Stories Facebook Page each hour, 8 a.m.
-   to 5 p.m. Eastern, Monday to Friday (netlify/lib/facebook.mjs explains the
+   to 5 p.m. Eastern, Sunday to Friday (no Saturdays) (netlify/lib/facebook.mjs explains the
    queue and the settings).
 
    The schedule is in UTC and covers both winter and summer time; the code
@@ -32,7 +32,7 @@ export default async () => {
 };
 
 export const config = {
-  // Every hour on the hour, 12:00 to 22:00 UTC, Monday to Friday: that is
+  // Every hour on the hour, 12:00 to 22:00 UTC, Sunday to Friday: that is
   // 7 a.m. to 5 p.m. Eastern in winter and 8 a.m. to 6 p.m. in summer.
-  schedule: "0 12-22 * * 1-5",
+  schedule: "0 12-22 * * 0-5",
 };

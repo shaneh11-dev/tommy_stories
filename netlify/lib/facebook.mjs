@@ -1,7 +1,7 @@
 /* Posting the day's stories to the Tommy Stories Facebook Page.
 
    The posts for each weekday are in social/queue/YYYY-MM-DD.json (written by
-   tools/build_fb_queue.py), one for each hour from 8 a.m. to 5 p.m. Eastern.
+   tools/build_fb_queue.py), one for each hour from 8 a.m. to 5 p.m. Eastern, Sunday to Friday.
    netlify/functions/facebook-poster.mjs calls runHour() every hour.
 
    Settings in Netlify (never in the code):
@@ -40,7 +40,7 @@ export function easternNow(now = new Date()) {
 }
 
 export function isPostingHour({ hour, weekday }) {
-  return !["Sat", "Sun"].includes(weekday) && hour >= FIRST_HOUR && hour <= LAST_HOUR;
+  return weekday !== "Sat" && hour >= FIRST_HOUR && hour <= LAST_HOUR;
 }
 
 /* Reads a day's queue from the live site. Returns null if there is none. */

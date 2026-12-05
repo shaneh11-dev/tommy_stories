@@ -228,8 +228,8 @@ Then open http://localhost:8000. The `/join`, `/gift/*` and `/manage` links and 
 
 ## Facebook posts (automatic)
 
-Ten story posts go to the Tommy Stories Facebook Page every weekday, one an
-hour from 8 a.m. to 5 p.m. Eastern. Each post is the first half of a story
+Ten story posts go to the Tommy Stories Facebook Page every day but Saturday,
+one an hour from 8 a.m. to 5 p.m. Eastern. Each post is the first half of a story
 (the title in capitals, the story up to `~~~`, a closing question, "Read how
 it ends (free, no sign-up)" and the tommystories.com/s/ link), the same as
 the posts made by hand.
@@ -254,7 +254,7 @@ Settings in Netlify (Site configuration, Environment variables):
   `pages_show_list`). Never put it in the code.
 - `FB_POSTING`: set to `off` to stop all posting at once.
 
-If a post fails, or no stories are queued for a weekday, an email goes to
+If a post fails, or no stories are queued for a posting day, an email goes to
 support@tommystories.com (it needs `SMTP_USER` and `SMTP_PASS`). If the
 email says the token expired or is invalid, make a new Page token and
 update `FB_PAGE_TOKEN`.

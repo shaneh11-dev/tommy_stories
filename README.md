@@ -225,3 +225,40 @@ Then open http://localhost:8000. The `/join`, `/gift/*` and `/manage` links and 
 ## Later
 
 - n8n workflow: Stripe events (new subscriber, cancellation, address change) update a subscriber list, send a welcome email from Zoho, and produce the monthly address CSV for the printer. Until then, export active subscriptions with shipping addresses from Stripe each month.
+
+## Facebook posts (automatic)
+
+Ten story posts go to the Tommy Stories Facebook Page every weekday, one an
+hour from 8 a.m. to 5 p.m. Eastern. Each post is the first half of a story
+(the title in capitals, the story up to `~~~`, a closing question, "Read how
+it ends (free, no sign-up)" and the tommystories.com/s/ link), the same as
+the posts made by hand.
+
+How it works:
+1. Each story file in `stories/_src/` that goes into the rotation needs two
+   more settings: `car:` (year, make and model, e.g. `1977 Chevrolet
+   Impala`) and `fb_question:` (the question that ends its post).
+2. A day's plan is `social/plan/YYYY-MM-DD.txt`: ten story slugs, one per
+   line, in posting order.
+3. `python3 tools/build_fb_queue.py YYYY-MM-DD` checks the plan and writes
+   `social/queue/YYYY-MM-DD.json`. It refuses a plan with the same make and
+   model twice in a day, a story posted in the past 7 days, a repeated
+   question, or a story whose page isn't built.
+4. `netlify/functions/facebook-poster.mjs` runs every hour and posts the
+   queued story for that hour. Each post is recorded, so none goes out twice.
+
+Settings in Netlify (Site configuration, Environment variables):
+- `FB_PAGE_ID`: the Page's id.
+- `FB_PAGE_TOKEN`: a long-lived Page access token from the Tommy Stories
+  Poster app (permissions `pages_manage_posts`, `pages_read_engagement`,
+  `pages_show_list`). Never put it in the code.
+- `FB_POSTING`: set to `off` to stop all posting at once.
+
+If a post fails, or no stories are queued for a weekday, an email goes to
+support@tommystories.com (it needs `SMTP_USER` and `SMTP_PASS`). If the
+email says the token expired or is invalid, make a new Page token and
+update `FB_PAGE_TOKEN`.
+
+To check the token without posting: in Netlify, open Logs, Functions,
+facebook-poster, and use Run now outside posting hours. The log says
+"token OK" with the Page's name.

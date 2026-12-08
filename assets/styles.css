@@ -2781,3 +2781,79 @@ fieldset.friends {
   border: 2px solid var(--blue);
   border-top: 6px solid var(--gold-deep);
 }
+
+/* Subscribe page: "In every issue" as a compact table of contents under the
+   headline: the four stories first, then the regular pages as tags. It
+   stays short on phones so the plans aren't pushed far down. */
+.issue-contents {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  max-width: 44rem;
+}
+
+.issue-contents p {
+  margin: 0;
+}
+
+.issue-contents-title {
+  margin-bottom: 0.5rem !important;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.issue-contents-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issue-contents-list li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--wash);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.issue-contents-list .issue-contents-main {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.issue-contents-foot {
+  margin-top: 0.6rem !important;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+@media (max-width: 39.99rem) {
+  .issue-contents-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  .issue-contents-list li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .issue-contents-list .issue-contents-main {
+    grid-column: 1 / -1;
+  }
+}

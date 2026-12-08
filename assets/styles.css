@@ -2700,3 +2700,84 @@ fieldset.friends {
     transition: none;
   }
 }
+
+/* Subscribe page, simplified (Dec 2026): what every plan includes, said
+   once above the two plans; two plans side by side with Yearly marked as
+   the better deal; a gift callout pointing to /gift/; then one help row. */
+.plans-shared {
+  margin: 0 0 1.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  .plans-shared { justify-content: center; }
+}
+
+@media (min-width: 40rem) {
+  .plans--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+}
+
+.plan-billing {
+  margin: 0;
+}
+
+.gift-callout {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 48rem;
+  margin: 1.5rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--gold-deep);
+  border-radius: 0.5rem;
+  background: var(--wash);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gift-callout:hover,
+.gift-callout:focus-visible {
+  border-color: var(--blue);
+  border-left-color: var(--gold-deep);
+}
+
+.gift-callout span {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.2em;
+}
+
+.gift-callout svg {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--gold-deep);
+}
+
+.for-someone-line {
+  max-width: 48rem;
+  margin: 1rem auto 0;
+}
+
+.section--plans .help-row {
+  max-width: 48rem;
+  margin-inline: auto;
+  gap: 0.6rem 2rem;
+}
+
+.section--plans .help-row li,
+.section--plans .help-row li + li {
+  padding: 0;
+  border-left: 0;
+}
+
+.plans--two .plan--featured {
+  border: 2px solid var(--blue);
+  border-top: 6px solid var(--gold-deep);
+}

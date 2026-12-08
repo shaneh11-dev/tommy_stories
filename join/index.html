@@ -28,7 +28,7 @@
   <link rel="preload" href="/assets/fonts/bodoni-moda-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/yellowtail-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=20261125">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261208">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -135,74 +135,46 @@
           <h1>Start your Tommy Stories subscription</h1>
           <p class="lead">Four true car stories in your mailbox every month, in large, easy-to-read print. Choose the plan that suits you.</p>
         </div>
-        <div class="issue-strip">
-          <div class="issue-strip-intro">
-            <p class="issue-strip-title">In every issue</p>
-            <p>Four true car stories about life, family and faith, written by the readers who lived them. Plus:</p>
-          </div>
-          <ul class="check-list issue-strip-list">
-            <li>A Note from Tommy</li>
-            <li>Do You Remember?</li>
-            <li>Name That Car</li>
-            <li>The Puzzle Page</li>
-            <li>Letters to Tommy</li>
-            <li>A Surprise from Tommy</li>
-          </ul>
-          <p class="issue-strip-foot">Large print. No outside advertising.</p>
-        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--plans">
       <div class="wrap">
-        <div class="plans">
+        <ul class="check-list check-list--row plans-shared">
+          <li>A new issue in your mailbox every month</li>
+          <li>U.S. shipping included</li>
+          <li>Cancel anytime</li>
+        </ul>
+
+        <div class="plans plans--two">
           <div class="plan">
             <h3>Monthly</h3>
             <p class="price">$14.99 <small>a month</small></p>
-            <ul class="check-list">
-              <li>A new issue in your mailbox every month</li>
-              <li>Billed on the same day each month</li>
-              <li>Cancel anytime</li>
-            </ul>
+            <p class="plan-billing">Billed on the same day each month.</p>
             <a class="button button--primary" href="/join/monthly">Pay monthly</a>
           </div>
-          <div class="plan">
+
+          <div class="plan plan--featured">
+            <p class="plan-badge">Best value</p>
             <h3>Yearly</h3>
             <p class="price">$169.99 <small>a year</small></p>
-            <ul class="check-list">
-              <li>A new issue in your mailbox every month</li>
-              <li>Billed once a year, on the date you signed up</li>
-              <li>Cancel anytime</li>
-            </ul>
+            <p class="plan-billing">Billed once a year. <strong>Save about $10</strong> compared with paying monthly.</p>
             <a class="button button--primary" href="/join/yearly">Pay yearly</a>
           </div>
-          <div class="plan">
-            <h3>As a gift</h3>
-            <ul class="plan-options plan-options--links">
-              <li><a href="/gift/6" aria-label="Give 6 months for $99.99"><span>6 months</span> <span>$99.99</span></a></li>
-              <li><a href="/gift/12" aria-label="Give 1 year for $199.99"><span>1 year</span> <span>$199.99</span></a></li>
-              <li><a href="/gift/24" aria-label="Give 2 years for $329.99"><span>2 years</span> <span>$329.99</span></a></li>
-            </ul>
-            <ul class="check-list">
-              <li>Paid once, never renews</li>
-              <li>Mailed straight to them. Enter their address at checkout.</li>
-            </ul>
-            <a class="plan-more" href="/gift/">How gift subscriptions work</a>
-          </div>
         </div>
-        <div class="for-someone">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          <p><strong>Subscribing for someone else?</strong> Choose Monthly or Yearly, then enter their name and address for shipping at checkout. Every issue goes to them, the bill comes to you, and it keeps coming until you cancel.</p>
-        </div>
-        <ul class="check-list check-list--row plans-assurance">
-          <li>Secure checkout with Stripe</li>
-          <li>Subscribe by the 10th for that month's issue</li>
-          <li>U.S. shipping included</li>
-        </ul>
+
+        <a class="gift-callout" href="/gift/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 9h20v-3H2zM12 6v15M12 6c-1.5-3-5.5-3.5-5.5-1S10 6 12 6c1.5-3 5.5-3.5 5.5-1S14 6 12 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span><strong>Buying it as a gift?</strong> See gift subscriptions: 6 months, 1 year or 2 years, paid once.</span>
+        </a>
+
+        <p class="for-someone-line"><strong>Subscribing for someone else?</strong> Enter their name and address at checkout.</p>
+
         <ul class="help-row help-row--below">
-          <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span><a href="/questions/">Questions? See our answers</a></span></li>
-          <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Email <a href="mailto:support@tommystories.com">support@tommystories.com</a></span></li>
-          <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 14.5h5M14 14.5h4M6 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rather pay by check? <a href="/order-form/">Print our order form</a></span></li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Secure checkout with Stripe</span></li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Subscribe by the 10th for that month's issue</span></li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span><a href="/questions/">Questions?</a> Or email <a href="mailto:support@tommystories.com">support@tommystories.com</a></span></li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 14.5h5M14 14.5h4M6 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Paying by check? <a href="/order-form/">Print our order form</a></span></li>
         </ul>
       </div>
     </section>
@@ -227,6 +199,25 @@
         </div>
         <ul class="reviews-track" tabindex="0" aria-label="Reader reviews"></ul>
         <p class="reviews-disclosure">From friends who subscribe.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+      <div class="issue-strip">
+        <div class="issue-strip-intro">
+          <p class="issue-strip-title">In every issue</p>
+          <p>Four true car stories about life, family and faith, written by the readers who lived them. Plus:</p>
+        </div>
+        <ul class="check-list issue-strip-list">
+          <li>A Note from Tommy</li>
+          <li>Do You Remember?</li>
+          <li>Name That Car</li>
+          <li>The Puzzle Page</li>
+          <li>Letters to Tommy</li>
+          <li>A Surprise from Tommy</li>
+        </ul>
+        <p class="issue-strip-foot">Large print. No outside advertising.</p>
+      </div>
       </div>
     </section>
   </main>

@@ -36,3 +36,9 @@
   for = "/social/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Buick Riviera eBay photos: keep the page out of search results.
+[[headers]]
+  for = "/BuickRiviera/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

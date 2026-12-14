@@ -39,7 +39,7 @@ Short links the site and printed issues use:
 | Link | Goes to |
 | --- | --- |
 | `/join` | The plan choice page (monthly, yearly or gift). **Use this for the QR code in every issue.** |
-| `/join/monthly`, `/join/yearly` | Stripe checkout for the $14.99 monthly and $169.99 yearly subscriptions |
+| `/join/monthly`, `/join/yearly` | Stripe checkout for the monthly and $169.99 yearly subscriptions. `/join/monthly` adds the code `INTRO6` ($5 off for 6 months, so $9.99 then $14.99); the code must exist in Stripe |
 | `/gift/6`, `/gift/12`, `/gift/24` | Stripe checkout for prepaid gifts of 6 months, 1 year and 2 years |
 | `/manage` | Stripe customer portal (cancel, change address, update card) |
 

@@ -9,7 +9,7 @@
 # Stripe link changes.
 
 /subscribe      /join/                                                   301
-/join/monthly   https://buy.stripe.com/00w14n5Ez149bEAef99MY05           302
+/join/monthly   https://buy.stripe.com/00w14n5Ez149bEAef99MY05?prefilled_promo_code=INTRO6  302
 /join/yearly    https://buy.stripe.com/5kQaEXc2XcMRbEA2wr9MY06           302
 /gift/6         https://buy.stripe.com/9B614neb5dQVbEAfjd9MY00           302
 /gift/12        https://buy.stripe.com/5kQdR95EzbINeQMfjd9MY02           302

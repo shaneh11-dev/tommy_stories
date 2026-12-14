@@ -2782,9 +2782,9 @@ fieldset.friends {
   border-top: 6px solid var(--gold-deep);
 }
 
-/* Subscribe page: "In every issue" as a compact table of contents under the
-   headline: the four stories first, then the regular pages as tags. It
-   stays short on phones so the plans aren't pushed far down. */
+/* Subscribe page: "In every issue" set like the contents line of an old
+   magazine: the four stories in italic, then the regular pages in neat
+   columns, each marked with a small gold diamond. No boxes or tags. */
 .issue-contents {
   margin-top: 1.25rem;
   padding-top: 1rem;
@@ -2797,41 +2797,48 @@ fieldset.friends {
 }
 
 .issue-contents-title {
-  margin-bottom: 0.5rem !important;
-  font-family: var(--display);
-  font-size: 1.2rem;
+  margin-bottom: 0.35rem !important;
+  font-family: var(--text);
+  font-size: 0.95rem;
   font-style: italic;
-  font-weight: 700;
-  color: var(--blue);
+  color: var(--gold-text);
 }
 
 .issue-contents-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 0.15rem 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.issue-contents-list li {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--wash);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.6;
   color: var(--ink);
 }
 
+.issue-contents-list li:not(.issue-contents-main)::before {
+  content: "\25C6";
+  display: inline-block;
+  margin-right: 0.55rem;
+  font-size: 0.55em;
+  vertical-align: 0.25em;
+  color: var(--gold-deep);
+}
+
 .issue-contents-list .issue-contents-main {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: #fff;
+  grid-column: 1 / -1;
+  margin-bottom: 0.1rem;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--blue);
 }
 
 .issue-contents-foot {
-  margin-top: 0.6rem !important;
+  margin-top: 0.5rem !important;
   color: var(--muted);
   font-size: 0.9rem;
   font-style: italic;
@@ -2839,21 +2846,16 @@ fieldset.friends {
 
 @media (max-width: 39.99rem) {
   .issue-contents-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.35rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.05rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
   }
-  .issue-contents-list li {
+  .issue-contents-list li:not(.issue-contents-main) {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.3rem 0.5rem;
-    border-radius: 0.4rem;
-    font-size: 0.8rem;
-    line-height: 1.25;
-    text-align: center;
+    align-items: baseline;
   }
   .issue-contents-list .issue-contents-main {
-    grid-column: 1 / -1;
+    font-size: 1.3rem;
   }
 }
